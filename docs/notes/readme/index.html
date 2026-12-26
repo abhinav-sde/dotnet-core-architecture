@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content=".NET Core &amp; C# Architecture" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>.NET Core &amp; C# Architecture — .NET Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">.NET Architecture</span>
+          <span class="brand-tagline">Clean · CQRS · Microservices</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/1-layered-architecture-n-tier/index.html" title="1. Layered Architecture (N-Tier)">T1</a></li><li><a class="nav-link" href="../../tracks/10-plugin-architecture/index.html" title="10. Plugin Architecture">T2</a></li><li><a class="nav-link" href="../../tracks/11-event-driven-architecture-eda/index.html" title="11. Event-Driven Architecture (EDA)">T3</a></li><li><a class="nav-link" href="../../tracks/12-serverless-architecture-azure-functions/index.html" title="12. Serverless Architecture (Azure Functions)">T4</a></li><li><a class="nav-link" href="../../tracks/13-api-gateway-bff-backend-for-frontend/index.html" title="13. API Gateway + BFF (Backend for Frontend)">T5</a></li><li><a class="nav-link" href="../../tracks/2-clean-architecture-uncle-bob/index.html" title="2. Clean Architecture (Uncle Bob)">T6</a></li><li><a class="nav-link" href="../../tracks/3-onion-architecture/index.html" title="3. Onion Architecture">T7</a></li><li><a class="nav-link" href="../../tracks/4-hexagonal-architecture-ports-adapters/index.html" title="4. Hexagonal Architecture (Ports &amp; Adapters)">T8</a></li><li><a class="nav-link" href="../../tracks/5-cqrs-command-query-responsibility-segregation/index.html" title="5. CQRS (Command Query Responsibility Segregation)">T9</a></li><li><a class="nav-link" href="../../tracks/6-vertical-slice-architecture/index.html" title="6. Vertical Slice Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/7-domain-driven-design-ddd/index.html" title="7. Domain-Driven Design (DDD)">T11</a></li><li><a class="nav-link" href="../../tracks/8-modular-monolith-architecture/index.html" title="8. Modular Monolith Architecture">T12</a></li><li><a class="nav-link" href="../../tracks/9-microservices-architecture/index.html" title="9. Microservices Architecture">T13</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T14</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/1-layered-architecture-n-tier/index.html">1. Layered Architecture (N-Tier)</a></li><li><a class="mobile-nav-link" href="../../tracks/10-plugin-architecture/index.html">10. Plugin Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/11-event-driven-architecture-eda/index.html">11. Event-Driven Architecture (EDA)</a></li><li><a class="mobile-nav-link" href="../../tracks/12-serverless-architecture-azure-functions/index.html">12. Serverless Architecture (Azure Functions)</a></li><li><a class="mobile-nav-link" href="../../tracks/13-api-gateway-bff-backend-for-frontend/index.html">13. API Gateway + BFF (Backend for Frontend)</a></li><li><a class="mobile-nav-link" href="../../tracks/2-clean-architecture-uncle-bob/index.html">2. Clean Architecture (Uncle Bob)</a></li><li><a class="mobile-nav-link" href="../../tracks/3-onion-architecture/index.html">3. Onion Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/4-hexagonal-architecture-ports-adapters/index.html">4. Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/5-cqrs-command-query-responsibility-segregation/index.html">5. CQRS (Command Query Responsibility Segregation)</a></li><li><a class="mobile-nav-link" href="../../tracks/6-vertical-slice-architecture/index.html">6. Vertical Slice Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/7-domain-driven-design-ddd/index.html">7. Domain-Driven Design (DDD)</a></li><li><a class="mobile-nav-link" href="../../tracks/8-modular-monolith-architecture/index.html">8. Modular Monolith Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/9-microservices-architecture/index.html">9. Microservices Architecture</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>.NET Core &amp; C# Architecture</span></p>
+        <article class="prose"><h1 id="net-core-c-architecture">.NET Core &amp; C# Architecture</h1>
+<p>Welcome to the .NET Architecture repository. This guide explains the architecture styles implemented in this lab, from layered monoliths to microservices, serverless, and BFF.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-architecture-basics">1. Architecture Basics</h3>
+<ul>
+<li>1.1 <a href="#11-what-is-software-architecture">What is software architecture?</a></li>
+<li>1.2 <a href="#12-how-do-you-choose-an-architecture">How do you choose an architecture?</a></li>
+</ul>
+<h3 id="2-layered-clean-styles">2. Layered &amp; Clean Styles</h3>
+<ul>
+<li>2.1 <a href="#21-layered--n-tier">Layered / N-Tier</a></li>
+<li>2.2 <a href="#22-clean-architecture">Clean Architecture</a></li>
+<li>2.3 <a href="#23-onion-architecture">Onion Architecture</a></li>
+<li>2.4 <a href="#24-hexagonal-architecture">Hexagonal Architecture</a></li>
+</ul>
+<h3 id="3-application-patterns">3. Application Patterns</h3>
+<ul>
+<li>3.1 <a href="#31-cqrs">CQRS</a></li>
+<li>3.2 <a href="#32-vertical-slice">Vertical Slice</a></li>
+<li>3.3 <a href="#33-domain-driven-design">Domain-Driven Design</a></li>
+<li>3.4 <a href="#34-modular-monolith">Modular Monolith</a></li>
+</ul>
+<h3 id="4-distributed-styles">4. Distributed Styles</h3>
+<ul>
+<li>4.1 <a href="#41-microservices">Microservices</a></li>
+<li>4.2 <a href="#42-plugin-architecture">Plugin Architecture</a></li>
+<li>4.3 <a href="#43-event-driven-architecture">Event-Driven Architecture</a></li>
+<li>4.4 <a href="#44-serverless">Serverless</a></li>
+<li>4.5 <a href="#45-api-gateway-and-bff">API Gateway and BFF</a></li>
+</ul>
+<h3 id="5-study-tracks-in-this-repo">5. Study Tracks in This Repo</h3>
+<ul>
+<li>5.1 <a href="#51-topic-index">Topic index</a></li>
+</ul>
+<hr />
+<h2 id="1-architecture-basics">1. Architecture Basics</h2>
+<h3 id="1-1-what-is-software-architecture">1.1 What is software architecture?</h3>
+<ul>
+<li>The high-level structure of a system: modules, boundaries, dependencies, and communication.</li>
+<li>Good architecture makes change, testing, and scaling cheaper.</li>
+</ul>
+<h3 id="1-2-how-do-you-choose-an-architecture">1.2 How do you choose an architecture?</h3>
+<ul>
+<li>Start from team size, domain complexity, deployment needs, and consistency requirements.</li>
+<li>Prefer the simplest style that protects the important boundaries.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-layered-clean-styles">2. Layered &amp; Clean Styles</h2>
+<h3 id="2-1-layered-n-tier">2.1 Layered / N-Tier</h3>
+<ul>
+<li>Presentation, business, and data access layers.</li>
+<li>Dependencies point downward. Simple and familiar, but the domain can leak into UI or database details.</li>
+<li>See <a href="./1.%20Layered%20Architecture%20%28N-Tier%29/README.md">1. Layered Architecture (N-Tier)</a>.</li>
+</ul>
+<h3 id="2-2-clean-architecture">2.2 Clean Architecture</h3>
+<ul>
+<li>Domain at the center. Application use cases around it. Infrastructure and UI on the outside.</li>
+<li>Dependency rule: source code dependencies point inward.</li>
+<li>See <a href="./2.%20Clean%20Architecture%20%28Uncle%20Bob%29/README.md">2. Clean Architecture</a>.</li>
+</ul>
+<h3 id="2-3-onion-architecture">2.3 Onion Architecture</h3>
+<ul>
+<li>Similar inward dependencies, with domain model and domain services at the core.</li>
+<li>See <a href="./3.%20Onion%20Architecture/README.md">3. Onion Architecture</a>.</li>
+</ul>
+<h3 id="2-4-hexagonal-architecture">2.4 Hexagonal Architecture</h3>
+<ul>
+<li>Application core talks to the outside through ports. Adapters implement those ports for HTTP, SQL, queues, and tests.</li>
+<li>See <a href="./4.%20Hexagonal%20Architecture%20%28Ports%20%26%20Adapters%29/README.md">4. Hexagonal Architecture</a>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-application-patterns">3. Application Patterns</h2>
+<h3 id="3-1-cqrs">3.1 CQRS</h3>
+<ul>
+<li>Separate write commands from read queries.</li>
+<li>Useful when read and write models, scale, or storage differ.</li>
+<li>See <a href="./5.%20CQRS%20%28Command%20Query%20Responsibility%20Segregation%29/README.md">5. CQRS</a>.</li>
+</ul>
+<h3 id="3-2-vertical-slice">3.2 Vertical Slice</h3>
+<ul>
+<li>Organize by feature, not by technical layer.</li>
+<li>Each slice owns its request, handler, validation, and data access.</li>
+<li>See <a href="./6.%20Vertical%20Slice%20Architecture/README.md">6. Vertical Slice Architecture</a>.</li>
+</ul>
+<h3 id="3-3-domain-driven-design">3.3 Domain-Driven Design</h3>
+<ul>
+<li>Model the business with ubiquitous language, bounded contexts, entities, value objects, and aggregates.</li>
+<li>See <a href="./7.%20Domain-Driven%20Design%20%28DDD%29/README.md">7. Domain-Driven Design</a>.</li>
+</ul>
+<h3 id="3-4-modular-monolith">3.4 Modular Monolith</h3>
+<ul>
+<li>One deployable unit with strong module boundaries.</li>
+<li>A practical step before microservices.</li>
+<li>See <a href="./8.%20Modular%20Monolith%20Architecture/README.md">8. Modular Monolith Architecture</a>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-distributed-styles">4. Distributed Styles</h2>
+<h3 id="4-1-microservices">4.1 Microservices</h3>
+<ul>
+<li>Independently deployable services, each with its own data.</li>
+<li>Need API gateway, messaging, observability, and disciplined contracts.</li>
+<li>See <a href="./9.%20Microservices%20Architecture/README.md">9. Microservices Architecture</a>.</li>
+</ul>
+<h3 id="4-2-plugin-architecture">4.2 Plugin Architecture</h3>
+<ul>
+<li>Core host loads extensions through a stable contract.</li>
+<li>Useful for products that grow by optional features.</li>
+<li>See <a href="./10.%20Plugin%20Architecture/README.md">10. Plugin Architecture</a>.</li>
+</ul>
+<h3 id="4-3-event-driven-architecture">4.3 Event-Driven Architecture</h3>
+<ul>
+<li>Services react to events instead of only synchronous calls.</li>
+<li>Improves decoupling and needs idempotent consumers.</li>
+<li>See <a href="./11.%20Event-Driven%20Architecture%20%28EDA%29/README.md">11. Event-Driven Architecture</a>.</li>
+</ul>
+<h3 id="4-4-serverless">4.4 Serverless</h3>
+<ul>
+<li>Functions and managed services scale per event.</li>
+<li>Watch cold starts, execution limits, and local testing.</li>
+<li>See <a href="./12.%20Serverless%20Architecture%20%28Azure%20Functions%29/README.md">12. Serverless Architecture</a>.</li>
+</ul>
+<h3 id="4-5-api-gateway-and-bff">4.5 API Gateway and BFF</h3>
+<ul>
+<li>Gateway is the shared front door.</li>
+<li>BFF tailors an API to one client, such as web or mobile.</li>
+<li>See <a href="./13.%20API%20Gateway%20%2B%20BFF%20%28Backend%20for%20Frontend%29/README.md">13. API Gateway + BFF</a>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="5-study-tracks-in-this-repo">5. Study Tracks in This Repo</h2>
+<h3 id="5-1-topic-index">5.1 Topic index</h3>
+<ul>
+<li>All architecture folders listed above.</li>
+<li><a href="./interview-questions.md">Interview questions</a></li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<p>Personal Project by Abhinav Jha</p></article>
+        <div class="pager">
+          <a href="../interview-questions/index.html">← .NET Architecture Interview Questions &amp; Answers</a>
+          <span></span>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>.NET Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"LICENSE","track":"1. Layered Architecture (N-Tier)","text":"The MIT License (MIT) ===================== Copyright Jörn Zaefferer Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated do","url":"../1-layered-architecture-n-tier-myapp-web-wwwroot-lib-jquery-validation-license/index.html"},{"title":"Layered Architecture (N-Tier)","track":"1. Layered Architecture (N-Tier)","text":"# Layered Architecture (N-Tier) This project demonstrates a classic horizontal separation of concerns. ## Structure - **MyApp.Web**: Presentation layer (ASP.NET Core Web API). - **","url":"../1-layered-architecture-n-tier-readme/index.html"},{"title":"Plugin Architecture (Extensible Architecture)","track":"10. Plugin Architecture","text":"# Plugin Architecture (Extensible Architecture) This project demonstrates an extensible architecture using dynamically loaded plugins. ## Structure - **src/Core**: Central applicat","url":"../10-plugin-architecture-readme/index.html"},{"title":"Event-Driven Architecture (EDA)","track":"11. Event-Driven Architecture (EDA)","text":"# Event-Driven Architecture (EDA) This project focuses on asynchronous communication between decoupled services using an Event Bus. ## Structure - **src/Services**: Services acting","url":"../11-event-driven-architecture-eda-readme/index.html"},{"title":"Serverless Architecture (Azure Functions)","track":"12. Serverless Architecture (Azure Functions)","text":"# Serverless Architecture (Azure Functions) This project demonstrates a serverless approach using Azure Functions for various triggers. ## Structure - **src/Functions**: Function a","url":"../12-serverless-architecture-azure-functions-readme/index.html"},{"title":"API Gateway + BFF (Backend for Frontend)","track":"13. API Gateway + BFF (Backend for Frontend)","text":"# API Gateway + BFF (Backend for Frontend) This project demonstrates optimized client communication using specialized Backend for Frontend layers. ## Structure - **src/Gateways/Api","url":"../13-api-gateway-bff-backend-for-frontend-readme/index.html"},{"title":"Clean Architecture (Uncle Bob)","track":"2. Clean Architecture (Uncle Bob)","text":"# Clean Architecture (Uncle Bob) This project follows the principles of Clean Architecture, where the Domain core is completely independent of external frameworks. ## Structure - *","url":"../2-clean-architecture-uncle-bob-readme/index.html"},{"title":"Onion Architecture","track":"3. Onion Architecture","text":"# Onion Architecture This project implements the Onion Architecture, emphasizing the Domain at the center of the application. ## Structure - **src/Domain.Core**: Pure domain entiti","url":"../3-onion-architecture-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters)","track":"4. Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) This project demonstrates Hexagonal Architecture, isolating the application core from external influences using ports and adapters. ## S","url":"../4-hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"CQRS (Command Query Responsibility Segregation)","track":"5. CQRS (Command Query Responsibility Segregation)","text":"# CQRS (Command Query Responsibility Segregation) This project demonstrates the CQRS pattern, explicitly splitting the data modification (Commands) from the data retrieval (Queries","url":"../5-cqrs-command-query-responsibility-segregation-readme/index.html"},{"title":"Vertical Slice Architecture","track":"6. Vertical Slice Architecture","text":"# Vertical Slice Architecture This project implements Vertical Slice Architecture, organizing code by functional features rather than technical layers. ## Structure - **src/WebApi*","url":"../6-vertical-slice-architecture-readme/index.html"},{"title":"Domain-Driven Design (DDD)","track":"7. Domain-Driven Design (DDD)","text":"# Domain-Driven Design (DDD) This project demonstrates DDD principles, focusing on rich domain models and bounded contexts. ## Structure - **src/Shared**: Shared kernel and domain ","url":"../7-domain-driven-design-ddd-readme/index.html"},{"title":"Modular Monolith Architecture","track":"8. Modular Monolith Architecture","text":"# Modular Monolith Architecture This project demonstrates a Modular Monolith, balancing the benefits of microservices with the simplicity of a single deployment. ## Structure - **s","url":"../8-modular-monolith-architecture-readme/index.html"},{"title":"Microservices Architecture","track":"9. Microservices Architecture","text":"# Microservices Architecture This project demonstrates a distributed system of independent, microservices. ## Structure - **src/Services**: Independent services (`OrderService`, `C","url":"../9-microservices-architecture-readme/index.html"},{"title":".NET Architecture Interview Questions & Answers","track":"Overview","text":"# .NET Architecture Interview Questions & Answers This guide covers essential .NET architecture patterns and concepts, ranging from traditional layered structures to modern microse","url":"../interview-questions/index.html"},{"title":".NET Core & C# Architecture","track":"Overview","text":"# .NET Core & C# Architecture Welcome to the .NET Architecture repository. This guide explains the architecture styles implemented in this lab, from layered monoliths to microservi","url":"./index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

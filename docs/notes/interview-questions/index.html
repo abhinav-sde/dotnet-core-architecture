@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content=".NET Architecture Interview Questions &amp; Answers" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>.NET Architecture Interview Questions &amp; Answers — .NET Architecture</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">.NET Architecture</span>
+          <span class="brand-tagline">Clean · CQRS · Microservices</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/1-layered-architecture-n-tier/index.html" title="1. Layered Architecture (N-Tier)">T1</a></li><li><a class="nav-link" href="../../tracks/10-plugin-architecture/index.html" title="10. Plugin Architecture">T2</a></li><li><a class="nav-link" href="../../tracks/11-event-driven-architecture-eda/index.html" title="11. Event-Driven Architecture (EDA)">T3</a></li><li><a class="nav-link" href="../../tracks/12-serverless-architecture-azure-functions/index.html" title="12. Serverless Architecture (Azure Functions)">T4</a></li><li><a class="nav-link" href="../../tracks/13-api-gateway-bff-backend-for-frontend/index.html" title="13. API Gateway + BFF (Backend for Frontend)">T5</a></li><li><a class="nav-link" href="../../tracks/2-clean-architecture-uncle-bob/index.html" title="2. Clean Architecture (Uncle Bob)">T6</a></li><li><a class="nav-link" href="../../tracks/3-onion-architecture/index.html" title="3. Onion Architecture">T7</a></li><li><a class="nav-link" href="../../tracks/4-hexagonal-architecture-ports-adapters/index.html" title="4. Hexagonal Architecture (Ports &amp; Adapters)">T8</a></li><li><a class="nav-link" href="../../tracks/5-cqrs-command-query-responsibility-segregation/index.html" title="5. CQRS (Command Query Responsibility Segregation)">T9</a></li><li><a class="nav-link" href="../../tracks/6-vertical-slice-architecture/index.html" title="6. Vertical Slice Architecture">T10</a></li><li><a class="nav-link" href="../../tracks/7-domain-driven-design-ddd/index.html" title="7. Domain-Driven Design (DDD)">T11</a></li><li><a class="nav-link" href="../../tracks/8-modular-monolith-architecture/index.html" title="8. Modular Monolith Architecture">T12</a></li><li><a class="nav-link" href="../../tracks/9-microservices-architecture/index.html" title="9. Microservices Architecture">T13</a></li><li><a class="nav-link active" href="../../tracks/overview/index.html" title="Overview">T14</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/1-layered-architecture-n-tier/index.html">1. Layered Architecture (N-Tier)</a></li><li><a class="mobile-nav-link" href="../../tracks/10-plugin-architecture/index.html">10. Plugin Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/11-event-driven-architecture-eda/index.html">11. Event-Driven Architecture (EDA)</a></li><li><a class="mobile-nav-link" href="../../tracks/12-serverless-architecture-azure-functions/index.html">12. Serverless Architecture (Azure Functions)</a></li><li><a class="mobile-nav-link" href="../../tracks/13-api-gateway-bff-backend-for-frontend/index.html">13. API Gateway + BFF (Backend for Frontend)</a></li><li><a class="mobile-nav-link" href="../../tracks/2-clean-architecture-uncle-bob/index.html">2. Clean Architecture (Uncle Bob)</a></li><li><a class="mobile-nav-link" href="../../tracks/3-onion-architecture/index.html">3. Onion Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/4-hexagonal-architecture-ports-adapters/index.html">4. Hexagonal Architecture (Ports &amp; Adapters)</a></li><li><a class="mobile-nav-link" href="../../tracks/5-cqrs-command-query-responsibility-segregation/index.html">5. CQRS (Command Query Responsibility Segregation)</a></li><li><a class="mobile-nav-link" href="../../tracks/6-vertical-slice-architecture/index.html">6. Vertical Slice Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/7-domain-driven-design-ddd/index.html">7. Domain-Driven Design (DDD)</a></li><li><a class="mobile-nav-link" href="../../tracks/8-modular-monolith-architecture/index.html">8. Modular Monolith Architecture</a></li><li><a class="mobile-nav-link" href="../../tracks/9-microservices-architecture/index.html">9. Microservices Architecture</a></li><li><a class="mobile-nav-link active" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/overview/index.html">Overview</a> / <span>.NET Architecture Interview Questions &amp; Answers</span></p>
+        <article class="prose"><h1 id="net-architecture-interview-questions-answers">.NET Architecture Interview Questions &amp; Answers</h1>
+<p>This guide covers essential .NET architecture patterns and concepts, ranging from traditional layered structures to modern microservices and serverless designs.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Question</th></tr></thead><tbody>
+<tr><td><strong>I</strong></td><td><strong>Layered Architecture (N-Tier)</strong></td></tr>
+<tr><td>1</td><td><a href="#1-what-is-n-tier-architecture-and-what-are-its-standard-layers">What is N-Tier Architecture and what are its standard layers?</a></td></tr>
+<tr><td>2</td><td><a href="#2-what-are-the-common-pitfalls-of-layered-architecture">What are the common pitfalls of Layered Architecture (e.g., &quot;shared database&quot; dependency)?</a></td></tr>
+<tr><td><strong>II</strong></td><td><strong>Clean Architecture</strong></td></tr>
+<tr><td>3</td><td><a href="#3-what-is-clean-architecture-and-what-is-the-dependency-rule">What is Clean Architecture and what is the &quot;Dependency Rule&quot;?</a></td></tr>
+<tr><td>4</td><td><a href="#4-how-does-clean-architecture-differ-from-n-tier-architecture">How does Clean Architecture differ from N-Tier Architecture?</a></td></tr>
+<tr><td><strong>III</strong></td><td><strong>Onion Architecture</strong></td></tr>
+<tr><td>5</td><td><a href="#5-explain-the-core-philosophy-of-onion-architecture">Explain the core philosophy of Onion Architecture.</a></td></tr>
+<tr><td>6</td><td><a href="#6-what-resides-in-the-core-or-center-of-the-onion">What resides in the &quot;Core&quot; or center of the Onion?</a></td></tr>
+<tr><td><strong>IV</strong></td><td><strong>Hexagonal Architecture (Ports &amp; Adapters)</strong></td></tr>
+<tr><td>7</td><td><a href="#7-what-is-hexagonal-architecture-and-what-problem-does-it-solve">What is Hexagonal Architecture and what problem does it solve?</a></td></tr>
+<tr><td>8</td><td><a href="#8-explain-the-concepts-of-ports-and-adapters">Explain the concepts of &quot;Ports&quot; and &quot;Adapters&quot;.</a></td></tr>
+<tr><td><strong>V</strong></td><td><strong>CQRS (Command Query Responsibility Segregation)</strong></td></tr>
+<tr><td>9</td><td><a href="#9-what-is-cqrs-and-when-should-you-use-it">What is CQRS and when should you use it?</a></td></tr>
+<tr><td>10</td><td><a href="#10-what-is-the-difference-between-specific-database-per-model-vs-logical-separation-in-cqrs">What is the difference between specific database-per-model vs. logical separation in CQRS?</a></td></tr>
+<tr><td><strong>VI</strong></td><td><strong>Vertical Slice Architecture</strong></td></tr>
+<tr><td>11</td><td><a href="#11-what-is-vertical-slice-architecture-and-how-does-it-contrast-with-layered-architecture">What is Vertical Slice Architecture and how does it contrast with Layered Architecture?</a></td></tr>
+<tr><td>12</td><td><a href="#12-how-do-you-handle-shared-code-handling-in-vertical-slices">How do you handle shared code handling in Vertical Slices?</a></td></tr>
+<tr><td><strong>VII</strong></td><td><strong>Domain-Driven Design (DDD)</strong></td></tr>
+<tr><td>13</td><td><a href="#13-define-ubiquitous-language-and-bounded-context">Define &quot;Ubiquitous Language&quot; and &quot;Bounded Context&quot;.</a></td></tr>
+<tr><td>14</td><td><a href="#14-what-is-an-aggregate-root-and-why-is-it-important">What is an Aggregate Root and why is it important?</a></td></tr>
+<tr><td><strong>VIII</strong></td><td><strong>Modular Monolith Architecture</strong></td></tr>
+<tr><td>15</td><td><a href="#15-what-is-a-modular-monolith-and-how-does-it-differ-from-a-traditional-monolith">What is a Modular Monolith and how does it differ from a traditional Monolith?</a></td></tr>
+<tr><td>16</td><td><a href="#16-how-do-modules-communicate-in-a-modular-monolith">How do modules communicate in a Modular Monolith?</a></td></tr>
+<tr><td><strong>IX</strong></td><td><strong>Microservices Architecture</strong></td></tr>
+<tr><td>17</td><td><a href="#17-what-are-the-key-characteristics-of-microservices-architecture">What are the key characteristics of Microservices Architecture?</a></td></tr>
+<tr><td>18</td><td><a href="#18-how-do-you-handle-distributed-transactions-in-microservices-saga-pattern">How do you handle distributed transactions in Microservices (Saga Pattern)?</a></td></tr>
+<tr><td><strong>X</strong></td><td><strong>Plugin Architecture</strong></td></tr>
+<tr><td>19</td><td><a href="#19-what-is-plugin-architecture-and-what-are-its-main-benefits">What is Plugin Architecture and what are its main benefits?</a></td></tr>
+<tr><td><strong>XI</strong></td><td><strong>Event-Driven Architecture (EDA)</strong></td></tr>
+<tr><td>20</td><td><a href="#20-what-is-event-driven-architecture-and-what-are-the-producerconsumer-roles">What is Event-Driven Architecture and what are the Producer/Consumer roles?</a></td></tr>
+<tr><td>21</td><td><a href="#21-differentiate-between-a-message-queue-and-an-event-bus">Differentiate between a Message Queue and an Event Bus.</a></td></tr>
+<tr><td><strong>XII</strong></td><td><strong>Serverless Architecture</strong></td></tr>
+<tr><td>22</td><td><a href="#22-what-are-the-pros-and-cons-of-serverless-architecture">What are the pros and cons of Serverless Architecture (e.g., Azure Functions)?</a></td></tr>
+<tr><td><strong>XIII</strong></td><td><strong>API Gateway + BFF</strong></td></tr>
+<tr><td>23</td><td><a href="#23-what-is-the-role-of-an-api-gateway">What is the role of an API Gateway?</a></td></tr>
+<tr><td>24</td><td><a href="#24-what-is-the-backend-for-frontend-bff-pattern">What is the Backend for Frontend (BFF) pattern?</a></td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="1-what-is-n-tier-architecture-and-what-are-its-standard-layers">1. What is N-Tier Architecture and what are its standard layers?</h2>
+<p><strong>Answer:</strong></p>
+<p>N-Tier (usually 3-Tier) architecture separates an application into logical and physical layers, promoting separation of concerns.</p>
+<ul>
+<li><strong>Presentation Layer (UI):</strong> Handling user interaction and display.</li>
+<li><strong>Business Logic Layer (BLL):</strong> implementing core business rules and calculations.</li>
+<li><strong>Data Access Layer (DAL):</strong> communicating with the database or data stores.</li>
+<li><strong>Database Layer:</strong> The physical data server.</li>
+</ul>
+<p>Ideally, each layer only communicates with the layer directly below it.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-what-are-the-common-pitfalls-of-layered-architecture">2. What are the common pitfalls of Layered Architecture?</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Tight Coupling / Transitive Dependencies:</strong> Changes in the Database schema often bubble up through the DAL and BLL to the UI.</li>
+<li><strong>Anemic Domain Model:</strong> Business logic often leaks into services, leaving domain entities as mere data holders (getters/setters) without behavior.</li>
+<li><strong>Performance Overhead:</strong> Passing data through multiple layers (UI -&gt; BLL -&gt; DAL -&gt; DB) can introduce latency if not managed well.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-what-is-clean-architecture-and-what-is-the-dependency-rule">3. What is Clean Architecture and what is the &quot;Dependency Rule&quot;?</h2>
+<p><strong>Answer:</strong></p>
+<p>Clean Architecture (promoted by Robert C. Martin) is a design philosophy that places the <strong>Domain/Business Logic</strong> at the center of the system, independent of frameworks, databases, or UIs.</p>
+<p><strong>The Dependency Rule:</strong></p>
+<p>Source code dependencies must <strong>only point inward</strong>, towards higher-level policies.</p>
+<ul>
+<li><strong>Inner Circle:</strong> Entities (Enterprise Business Rules).</li>
+<li><strong>Use Cases:</strong> Application Business Rules.</li>
+<li><strong>Interface Adapters:</strong> Controllers, Gateways, Presenters.</li>
+<li><strong>Outer Circle:</strong> Frameworks, Drivers, Database, UI.</li>
+</ul>
+<p>The core (Entities/Use Cases) knows <strong>nothing</strong> about the outer layers (DB, Web).</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-how-does-clean-architecture-differ-from-n-tier-architecture">4. How does Clean Architecture differ from N-Tier Architecture?</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Direction of Dependencies:</strong> In N-Tier, dependencies usually flow <strong>down</strong> (UI -&gt; BLL -&gt; DAL -&gt; Database), making the Database the core dependency. In Clean Architecture, dependencies flow <strong>inward</strong> (Database -&gt; Adapters -&gt; Use Cases -&gt; Entities), making the <strong>Domain</strong> the core.</li>
+<li><strong>Testability:</strong> Clean Architecture is highly testable because the core logic doesn't depend on the database or UI.</li>
+<li><strong>Flexibility:</strong> You can swap out the database or UI framework in Clean Architecture with minimal impact on business logic.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="5-explain-the-core-philosophy-of-onion-architecture">5. Explain the core philosophy of Onion Architecture.</h2>
+<p><strong>Answer:</strong></p>
+<p>Proposed by Jeffrey Palermo, Onion Architecture is very similar to Clean Architecture. Key principles:</p>
+<ul>
+<li>The application is built around an independent object model (Domain).</li>
+<li>Inner layers define interfaces; outer layers implement them.</li>
+<li><strong>Dependency Inversion:</strong> Use Dependency Injection to provide implementations (like Repositories) to the core at runtime.</li>
+<li>The infrastructure (Database, File System) is an external detail, not the foundation.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="6-what-resides-in-the-core-or-center-of-the-onion">6. What resides in the &quot;Core&quot; or center of the Onion?</h2>
+<p><strong>Answer:</strong></p>
+<p>The Core consists of:</p>
+<ul>
+<li><strong>Domain Entities:</strong> Classes representing business objects and behavior.</li>
+<li><strong>Repository Interfaces:</strong> Contracts defining how data is accessed (but not <em>how</em> it is stored).</li>
+<li><strong>Domain Services:</strong> Logic that spans multiple entities.</li>
+</ul>
+<p>It contains <strong>pure C# (or language-specific) code</strong> with no references to external libraries like Entity Framework or HTTP adapters.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="7-what-is-hexagonal-architecture-and-what-problem-does-it-solve">7. What is Hexagonal Architecture and what problem does it solve?</h2>
+<p><strong>Answer:</strong></p>
+<p>Also known as <strong>Ports and Adapters</strong> (Alistair Cockburn), it aims to allow an application to be essentially driven by users, programs, automated tests, or batch scripts, and to be developed and tested in isolation from its eventual run-time devices and databases.</p>
+<p>It solves the problem of business logic accidentally leaking into UI code or becoming dependent on database details.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="8-explain-the-concepts-of-ports-and-adapters">8. Explain the concepts of &quot;Ports&quot; and &quot;Adapters&quot;.</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Ports:</strong> Interfaces defined by the core application.</li>
+<li><strong>Primary (Driving) Ports:</strong> How the outside world talks <em>to</em> the app (e.g., <code>IUserService</code>).</li>
+<li><strong>Secondary (Driven) Ports:</strong> How the app talks <em>out</em> to the world (e.g., <code>IUserRepository</code>, <code>IEmailSender</code>).</li>
+<li><strong>Adapters:</strong> Implementations of these ports.</li>
+<li><strong>Primary Adapters:</strong> REST Controllers, Console Apps, Test Runners.</li>
+<li><strong>Secondary Adapters:</strong> SQL Repository, SMTP Client, Third-party API Client.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="9-what-is-cqrs-and-when-should-you-use-it">9. What is CQRS and when should you use it?</h2>
+<p><strong>Answer:</strong></p>
+<p><strong>Command Query Responsibility Segregation</strong> separates read and write operations into different models.</p>
+<ul>
+<li><strong>Command:</strong> Mutates state. Returns void (usually). &quot;Do something.&quot;</li>
+<li><strong>Query:</strong> Reads state. Returns data. Does not mutate state.</li>
+</ul>
+<p><strong>Use it when:</strong></p>
+<ul>
+<li>You have high read/write disparity (e.g., 1000 reads for every 1 write).</li>
+<li>The read model needs to be denormalized or optimized differently than the write model.</li>
+<li>You have complex business logic on writes but simple reads.</li>
+<li><strong>Don't</strong> use it for simple CRUD apps; it adds unnecessary complexity.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="10-what-is-the-difference-between-specific-database-per-model-vs-logical-separation-in-cqrs">10. What is the difference between specific database-per-model vs. logical separation in CQRS?</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Logical Separation:</strong> Using the <em>same</em> database but different classes/objects for Reads (DTOs) and Writes (Domain Entities). This is the simplest form of CQRS.</li>
+<li><strong>Physical Separation:</strong> Using <em>different</em> databases (e.g., SQL for Writes, generic NoSQL or Read-Optimized Views for Reads). This requires <strong>synchronization</strong> (usually via events) and introduces <strong>Eventual Consistency</strong>.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="11-what-is-vertical-slice-architecture-and-how-does-it-contrast-with-layered-architecture">11. What is Vertical Slice Architecture and how does it contrast with Layered Architecture?</h2>
+<p><strong>Answer:</strong></p>
+<p>Vertical Slice Architecture (popularized by Jimmy Bogard) organizes code by <strong>Features</strong> rather than <strong>Technical Layers</strong>.</p>
+<ul>
+<li><strong>Layered:</strong> &quot;Controllers&quot; folder, &quot;Services&quot; folder, &quot;Repositories&quot; folder. To change one feature, you touch 3+ files in different places.</li>
+<li><strong>Vertical Slice:</strong> &quot;Features/AddToCart&quot; folder containing the Controller, Command, Handler, and Data access logic for that specific feature together.</li>
+</ul>
+<p>It minimizes coupling <em>between</em> features. Each slice can decide its own internal complexity (e.g., one slice puts SQL in the controller, another uses a full Domain Model).</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="12-how-do-you-handle-shared-code-handling-in-vertical-slices">12. How do you handle shared code handling in Vertical Slices?</h2>
+<p><strong>Answer:</strong></p>
+<p>Shared code (logging, validation pipelines, common utilities) is handled via <strong>Cross-Cutting Concerns</strong> (Middleware, MediatR Behaviors, Filters).</p>
+<p>Domain entities can still be shared if necessary, but the logic specific to a use case stays within the slice. If multiple slices need the exact same complex logic, it can be refactored into a shared Domain Service, but &quot;Don't Repeat Yourself&quot; (DRY) is applied pragmatically—duplication is often better than wrong abstractions.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="13-define-ubiquitous-language-and-bounded-context">13. Define &quot;Ubiquitous Language&quot; and &quot;Bounded Context&quot;.</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Ubiquitous Language:</strong> A common, rigorous language shared by developers and domain experts. The code (class names, methods) should match the spoken language of the business (e.g., &quot;PlaceOrder&quot;, not &quot;InsertOrderRow&quot;).</li>
+<li><strong>Bounded Context:</strong> A clear boundary within which a specific domain model is defined and applicable. The term &quot;Customer&quot; might mean something different in the &quot;Sales Context&quot; vs. the &quot;Support Context&quot;.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="14-what-is-an-aggregate-root-and-why-is-it-important">14. What is an Aggregate Root and why is it important?</h2>
+<p><strong>Answer:</strong></p>
+<p>An <strong>Aggregate</strong> is a cluster of domain objects that can be treated as a single unit.</p>
+<p>The <strong>Aggregate Root</strong> is the only entity inside this cluster that other objects are allowed to reference directly.</p>
+<ul>
+<li><strong>Consistency:</strong> The Root is responsible for maintaining the consistency and invariants of the entire cluster.</li>
+<li><strong>Transaction Boundary:</strong> Typically, a transaction updates one whole aggregate.</li>
+</ul>
+<p>Example: <code>Order</code> is the Root. <code>OrderItem</code> is a child. You cannot retrieve or modify an <code>OrderItem</code> without going through the <code>Order</code>.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="15-what-is-a-modular-monolith-and-how-does-it-differ-from-a-traditional-monolith">15. What is a Modular Monolith and how does it differ from a traditional Monolith?</h2>
+<p><strong>Answer:</strong></p>
+<p>A <strong>Modular Monolith</strong> is a single deployable unit (like a regular Monolith) but strictly structured into independent modules (similar to Microservices) internally.</p>
+<ul>
+<li><strong>Traditional Monolith:</strong> Spaghetti code, high coupling, one big database everyone touches.</li>
+<li><strong>Modular Monolith:</strong> Defined boundaries (Modules). Module A cannot call Module B's internal classes; it must use a public API/Contract. Data for Module A is logically (or physically) separated from Module B.</li>
+</ul>
+<p>It offers the simplicity of a Monolith (easy deployment, debugging) with the maintainability of Microservices.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="16-how-do-modules-communicate-in-a-modular-monolith">16. How do modules communicate in a Modular Monolith?</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Synchronous:</strong> Method calls via public interfaces (In-Process).</li>
+<li><strong>Asynchronous:</strong> In-memory integration events (e.g., MediatR Notifications) to decouple side effects.</li>
+<li><strong>Data:</strong> Modules should NOT query each other's tables directly. They should ask for data via the module's public API.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="17-what-are-the-key-characteristics-of-microservices-architecture">17. What are the key characteristics of Microservices Architecture?</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Independently Deployable:</strong> You can deploy Service A without deploying Service B.</li>
+<li><strong>Decentralized Data:</strong> Each service owns its database. No shared databases.</li>
+<li><strong>Technology Agnostic:</strong> Service A can be .NET/SQL, Service B can be Node/Mongo.</li>
+<li><strong>Organized around Business Capabilities:</strong> Not technical layers.</li>
+<li><strong>Smart Endpoints and Dumb Pipes:</strong> Logic is in the services, not the message bus.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="18-how-do-you-handle-distributed-transactions-in-microservices-saga-pattern">18. How do you handle distributed transactions in Microservices (Saga Pattern)?</h2>
+<p><strong>Answer:</strong></p>
+<p>Since you can't have a single ACID transaction across multiple databases/services, you use <strong>Sagas</strong>:</p>
+<ul>
+<li><strong>Sequence of local transactions:</strong> Each service performs its transaction and publishes an event.</li>
+<li><strong>Compensating Actions:</strong> If one step fails, the Saga executes &quot;undo&quot; operations (compensating transactions) for the steps that already succeeded to return the system to a consistent state.</li>
+<li><strong>Choreography:</strong> Services listen to events and decide what to do (decentralized).</li>
+<li><strong>Orchestration:</strong> A central coordinator tells services what to do (centralized).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="19-what-is-plugin-architecture-and-what-are-its-main-benefits">19. What is Plugin Architecture and what are its main benefits?</h2>
+<p><strong>Answer:</strong></p>
+<p>Also known as <strong>Microkernel Architecture</strong>. It consists of a Core System (Microkernel) and independent Plug-in modules.</p>
+<ul>
+<li>The Core contains the minimal logic to run and managing plugins.</li>
+<li>Plugins contain specific features and custom logic.</li>
+</ul>
+<p><strong>Benefits:</strong> Extensibility. You can add features to an application without recompiling or redeploying the core system. Used in IDEs (VS Code), CMSs, and customizable Product implementations.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="20-what-is-event-driven-architecture-and-what-are-the-producer-consumer-roles">20. What is Event-Driven Architecture and what are the Producer/Consumer roles?</h2>
+<p><strong>Answer:</strong></p>
+<p>An architecture coupled by <strong>Events</strong> (something that happened) rather than Requests (do this).</p>
+<ul>
+<li><strong>Producer:</strong> Detects an event and sends a message (e.g., &quot;OrderPlaced&quot;). It doesn't know who listens.</li>
+<li><strong>Consumer:</strong> Subscribes to events it cares about and processes them.</li>
+<li><strong>Broker:</strong> The middleware (RabbitMQ, Azure Service Bus, Kafka) that transports messages.</li>
+</ul>
+<p>This creates highly decoupled systems where producers and consumers don't need to know about each other.</p>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="21-differentiate-between-a-message-queue-and-an-event-bus">21. Differentiate between a Message Queue and an Event Bus.</h2>
+<p><strong>Answer:</strong></p>
+<ul>
+<li><strong>Message Queue (Point-to-Point):</strong> A message is sent to a queue and processed by <strong>one</strong> consumer. Used for command processing / load balancing. (One-to-One).</li>
+<li><strong>Event Bus (Publish/Subscribe):</strong> An event is published and can be received by <strong>multiple</strong> subscribers. Used for notifying the system that something happened. (One-to-Many).</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="22-what-are-the-pros-and-cons-of-serverless-architecture">22. What are the pros and cons of Serverless Architecture?</h2>
+<p><strong>Answer:</strong></p>
+<p><strong>Pros:</strong></p>
+<ul>
+<li><strong>No Infrastructure Management:</strong> Cloud provider handles OS, patching, scaling.</li>
+<li><strong>Cost:</strong> Pay only for execution time (often cheaper for bursty workloads).</li>
+<li><strong>Automatic Scaling:</strong> Scales to zero or thousands of instances instantly.</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li><strong>Cold Starts:</strong> Latency when a function runs for the first time after being idle.</li>
+<li><strong>Vendor Lock-in:</strong> Hard to move from Azure Functions to AWS Lambda.</li>
+<li><strong>Monitoring/Debugging:</strong> Can be harder to trace requests across many distributed functions.</li>
+<li><strong>State:</strong> Functions are stateless; managing state requires external storage.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="23-what-is-the-role-of-an-api-gateway">23. What is the role of an API Gateway?</h2>
+<p><strong>Answer:</strong></p>
+<p>An API Gateway sits between clients and backend services.</p>
+<ul>
+<li><strong>Routing:</strong> Directs requests to the correct service.</li>
+<li><strong>Aggregation:</strong> Combines results from multiple services into one response.</li>
+<li><strong>Cross-Cutting Concerns:</strong> Handles Auth/AuthZ, SSL termination, Rate Limiting, Caching, Logging, and CORS in one place, offloading this burden from individual microservices.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="24-what-is-the-backend-for-frontend-bff-pattern">24. What is the Backend for Frontend (BFF) pattern?</h2>
+<p><strong>Answer:</strong></p>
+<p>Instead of one general-purpose API Gateway for all clients, BFF creates a <strong>separate backend service</strong> for each specific frontend experience.</p>
+<ul>
+<li><code>Mobile BFF</code>: Optimized for mobile (smaller payloads, less chatty).</li>
+<li><code>Web BFF</code>: Optimized for desktop web.</li>
+<li><code>Public API BFF</code>: For 3rd party integrators.</li>
+</ul>
+<p>This prevents the &quot;General Purpose API&quot; from becoming a bottleneck or a bloatware that tries to satisfy everyone poorly.</p>
+<p><a href="#table-of-contents">Back to Top</a></p></article>
+        <div class="pager">
+          <a href="../9-microservices-architecture-readme/index.html">← Microservices Architecture</a>
+          <a href="../readme/index.html">.NET Core &amp; C# Architecture →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>.NET Architecture is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"LICENSE","track":"1. Layered Architecture (N-Tier)","text":"The MIT License (MIT) ===================== Copyright Jörn Zaefferer Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated do","url":"../1-layered-architecture-n-tier-myapp-web-wwwroot-lib-jquery-validation-license/index.html"},{"title":"Layered Architecture (N-Tier)","track":"1. Layered Architecture (N-Tier)","text":"# Layered Architecture (N-Tier) This project demonstrates a classic horizontal separation of concerns. ## Structure - **MyApp.Web**: Presentation layer (ASP.NET Core Web API). - **","url":"../1-layered-architecture-n-tier-readme/index.html"},{"title":"Plugin Architecture (Extensible Architecture)","track":"10. Plugin Architecture","text":"# Plugin Architecture (Extensible Architecture) This project demonstrates an extensible architecture using dynamically loaded plugins. ## Structure - **src/Core**: Central applicat","url":"../10-plugin-architecture-readme/index.html"},{"title":"Event-Driven Architecture (EDA)","track":"11. Event-Driven Architecture (EDA)","text":"# Event-Driven Architecture (EDA) This project focuses on asynchronous communication between decoupled services using an Event Bus. ## Structure - **src/Services**: Services acting","url":"../11-event-driven-architecture-eda-readme/index.html"},{"title":"Serverless Architecture (Azure Functions)","track":"12. Serverless Architecture (Azure Functions)","text":"# Serverless Architecture (Azure Functions) This project demonstrates a serverless approach using Azure Functions for various triggers. ## Structure - **src/Functions**: Function a","url":"../12-serverless-architecture-azure-functions-readme/index.html"},{"title":"API Gateway + BFF (Backend for Frontend)","track":"13. API Gateway + BFF (Backend for Frontend)","text":"# API Gateway + BFF (Backend for Frontend) This project demonstrates optimized client communication using specialized Backend for Frontend layers. ## Structure - **src/Gateways/Api","url":"../13-api-gateway-bff-backend-for-frontend-readme/index.html"},{"title":"Clean Architecture (Uncle Bob)","track":"2. Clean Architecture (Uncle Bob)","text":"# Clean Architecture (Uncle Bob) This project follows the principles of Clean Architecture, where the Domain core is completely independent of external frameworks. ## Structure - *","url":"../2-clean-architecture-uncle-bob-readme/index.html"},{"title":"Onion Architecture","track":"3. Onion Architecture","text":"# Onion Architecture This project implements the Onion Architecture, emphasizing the Domain at the center of the application. ## Structure - **src/Domain.Core**: Pure domain entiti","url":"../3-onion-architecture-readme/index.html"},{"title":"Hexagonal Architecture (Ports & Adapters)","track":"4. Hexagonal Architecture (Ports & Adapters)","text":"# Hexagonal Architecture (Ports & Adapters) This project demonstrates Hexagonal Architecture, isolating the application core from external influences using ports and adapters. ## S","url":"../4-hexagonal-architecture-ports-adapters-readme/index.html"},{"title":"CQRS (Command Query Responsibility Segregation)","track":"5. CQRS (Command Query Responsibility Segregation)","text":"# CQRS (Command Query Responsibility Segregation) This project demonstrates the CQRS pattern, explicitly splitting the data modification (Commands) from the data retrieval (Queries","url":"../5-cqrs-command-query-responsibility-segregation-readme/index.html"},{"title":"Vertical Slice Architecture","track":"6. Vertical Slice Architecture","text":"# Vertical Slice Architecture This project implements Vertical Slice Architecture, organizing code by functional features rather than technical layers. ## Structure - **src/WebApi*","url":"../6-vertical-slice-architecture-readme/index.html"},{"title":"Domain-Driven Design (DDD)","track":"7. Domain-Driven Design (DDD)","text":"# Domain-Driven Design (DDD) This project demonstrates DDD principles, focusing on rich domain models and bounded contexts. ## Structure - **src/Shared**: Shared kernel and domain ","url":"../7-domain-driven-design-ddd-readme/index.html"},{"title":"Modular Monolith Architecture","track":"8. Modular Monolith Architecture","text":"# Modular Monolith Architecture This project demonstrates a Modular Monolith, balancing the benefits of microservices with the simplicity of a single deployment. ## Structure - **s","url":"../8-modular-monolith-architecture-readme/index.html"},{"title":"Microservices Architecture","track":"9. Microservices Architecture","text":"# Microservices Architecture This project demonstrates a distributed system of independent, microservices. ## Structure - **src/Services**: Independent services (`OrderService`, `C","url":"../9-microservices-architecture-readme/index.html"},{"title":".NET Architecture Interview Questions & Answers","track":"Overview","text":"# .NET Architecture Interview Questions & Answers This guide covers essential .NET architecture patterns and concepts, ranging from traditional layered structures to modern microse","url":"./index.html"},{"title":".NET Core & C# Architecture","track":"Overview","text":"# .NET Core & C# Architecture Welcome to the .NET Architecture repository. This guide explains the architecture styles implemented in this lab, from layered monoliths to microservi","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
